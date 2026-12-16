@@ -1,0 +1,4 @@
+# Scraped third-party page dumps stay local (not ours to republish)
+site-content/
+reference-makedesign/
+*.blend1
