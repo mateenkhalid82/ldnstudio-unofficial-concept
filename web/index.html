@@ -7,73 +7,153 @@
   <meta name="description" content="Studio LDN is a Sydney experience design agency: research, UX, brand, digital product and AI-driven CRO. Making the complex simple since 2018.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,500;1,300&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Mulish:wght@300;400;500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <canvas class="stars" aria-hidden="true"></canvas>
 
-  <!-- The one orb: a fixed WebGL canvas that travels from complex to simple -->
-  <div class="stage" aria-hidden="true"></div>
-
+  <!-- Centred glass pill nav -->
   <header class="nav">
     <a class="nav__logo" href="/" aria-label="Studio LDN home"><img src="https://studioldn.com.au/wp-content/uploads/2020/08/LDN.png" alt="Studio LDN" width="120" height="49"></a>
-    <div class="nav__right">
-      <a class="btn" href="#contact">Talk to us</a>
-      <button class="nav__menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
-    </div>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work" class="roll"><span class="roll__a">Work</span><span class="roll__b" aria-hidden="true">Work</span></a>
+      <a href="#services" class="roll"><span class="roll__a">Services</span><span class="roll__b" aria-hidden="true">Services</span></a>
+      <a href="#contact" class="roll"><span class="roll__a">Contact</span><span class="roll__b" aria-hidden="true">Contact</span></a>
+    </nav>
   </header>
 
-  <div class="menu" id="menu" hidden>
-    <div class="menu__rings" aria-hidden="true"></div>
-    <nav class="menu__links" aria-label="Main">
-      <a href="/">Home</a>
-      <a href="https://studioldn.com.au/our-work/">Our work</a>
-      <a href="https://studioldn.com.au/about-us/">About</a>
-      <a href="https://studioldn.com.au/our-services/">Our services</a>
-      <a href="https://studioldn.com.au/brand-research/">Brand research</a>
-      <a href="https://studioldn.com.au/ldn-ai/">LDN AI Lab</a>
-      <a href="https://studioldn.com.au/news-insights/">News &amp; insights</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="menu__info">
-      <a href="mailto:info@studioldn.com.au">info@studioldn.com.au</a>
-      <a href="tel:+61410474282">+61 410 474 282</a>
-      <span>100 Harris St, Pyrmont NSW 2009</span>
-    </div>
-  </div>
-
   <main id="main">
-    <section class="hero" id="hero" data-bg="ice">
-      <div class="hero__grid" aria-hidden="true"><span class="v"></span><span class="h"></span></div>
-      <div class="orb-anchor orb-anchor--hero" data-orb="hero"></div>
-      <p class="hero__word hero__word--1" aria-hidden="true">Research</p>
-      <p class="hero__word hero__word--2" aria-hidden="true">UX</p>
-      <p class="hero__word hero__word--3" aria-hidden="true">Brand</p>
-      <div class="hero__panel">
-        <h1 class="hero__title"><span class="ln"><span>Making the</span></span> <span class="ln"><span>complex simple.</span></span></h1>
-        <p class="hero__text">A Sydney experience design studio: research, UX, brand, digital product and AI-driven CRO, since 2018.</p>
-        <div class="hero__btns">
-          <a class="btn btn--ink" href="#work">See our work</a>
-          <a class="btn btn--line" href="#contact">Talk to us</a>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero__sphere" aria-hidden="true"></div>
+      <h1 class="hero__word" data-split="chars">studio ldn</h1>
+      <p class="hero__sub" data-split="lines">Making the complex simple.</p>
+      <ul class="hero__chips" aria-label="What we do">
+        <li class="chip glass" data-wiggle style="--cx:19%;--cy:50%"><span class="chip__dot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="9"/><path d="M24 24l8 8"/></svg></span>Audit &amp; insight research</li>
+        <li class="chip glass" data-wiggle style="--cx:81%;--cy:44%"><span class="chip__dot"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="11" width="22" height="18" rx="3"/><path d="M9 17h22"/></svg></span>UX &amp; experience design</li>
+        <li class="chip glass" data-wiggle style="--cx:24%;--cy:78%"><span class="chip__dot"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="20" r="8"/><circle cx="24" cy="20" r="8"/></svg></span>Brand strategy &amp; identity</li>
+        <li class="chip chip--stat glass" data-wiggle style="--cx:74%;--cy:72%"><strong>37%</strong><span>more IKEA Family sign-ups in two weeks</span></li>
+      </ul>
+      <aside class="hero__cta glass">
+        <div>
+          <p class="hero__cta-t">Research, UX &amp; brand studio</p>
+          <p class="hero__cta-s">Sydney, since 2018</p>
         </div>
+        <a class="btn" href="#contact" data-wiggle>Talk to us</a>
+      </aside>
+    </section>
+
+    <!-- Geometry: three circles draw and overlap as you scroll -->
+    <section class="geo" aria-labelledby="geo-title">
+      <div class="geo__pin">
+        <h2 class="sr-only" id="geo-title">Research, UX and brand, made simple</h2>
+        <svg class="geo__svg" viewBox="-200 -200 400 400" aria-hidden="true">
+          <circle class="geo__c" cx="0" cy="-46" r="92"/>
+          <circle class="geo__c" cx="-40" cy="23" r="92"/>
+          <circle class="geo__c" cx="40" cy="23" r="92"/>
+          <circle class="geo__core" cx="0" cy="0" r="30"/>
+          <text class="geo__lbl" x="0" y="-100">Research</text>
+          <text class="geo__lbl" x="-92" y="78">UX</text>
+          <text class="geo__lbl" x="92" y="78">Brand</text>
+          <text class="geo__mid" x="0" y="6">Simple</text>
+        </svg>
       </div>
     </section>
 
-    <section class="intro" id="intro" data-bg="ink">
-      <div class="intro__sticky">
-        <div class="orb-anchor orb-anchor--intro" data-orb="intro"></div>
-        <h2 class="intro__title">Helping brands grow since 2018.</h2>
-        <p class="intro__text" data-scrub>Combining human creativity with insight-led research to create digital experiences with purpose and impact.</p>
+    <!-- About: big words blur away, then the paragraph comes into focus -->
+    <section class="about" aria-labelledby="about-title">
+      <div class="about__pin">
+        <h2 class="about__head" id="about-title">
+          <span class="about__row" data-about-top>
+            <span data-about-move>Human</span>
+            <span class="pill" data-about-move><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="9"/><path d="M24 24l8 8"/></svg></span>
+            <span data-about-move>insight</span>
+          </span>
+          <span class="about__row">
+            <span data-about-move>Making the</span>
+            <span class="pill" data-about-move><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20c4-8 8 8 12 0s8 8 12 0"/><path d="M8 27c4-8 8 8 12 0s8 8 12 0" opacity=".5"/><path d="M8 13c4-8 8 8 12 0s8 8 12 0" opacity=".5"/></svg></span>
+            <em class="serif" data-about-move>complex</em>
+          </span>
+          <span class="about__row">
+            <span class="pill pill--signal" data-about-move><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11"/></svg></span>
+            <span data-about-move>simple</span>
+          </span>
+        </h2>
+        <p class="about__text" data-words>We are Studio LDN. We envision a world where meaningful human experiences are at the heart of every brand interaction. We combine human creativity with insight-led research to create digital experiences with purpose and impact.</p>
       </div>
     </section>
 
-    <section class="logos" aria-labelledby="logos-title">
-      <h2 class="logos__title" id="logos-title">Our wonderful partnerships.</h2>
-      <ul class="logos__grid">
+    <!-- How we work: huge headline with floating cards -->
+    <section class="how" aria-labelledby="how-title">
+      <h2 class="how__title" id="how-title"><span data-split="chars">How we</span> <em class="serif" data-split="chars">work</em></h2>
+      <div class="how__cards">
+        <article class="hw glass" data-wiggle style="--x:6%;--y:4%"><span class="hw__icon"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="9"/><path d="M24 24l8 8"/></svg></span><h3>Customer-centric insight</h3><p>We dive deep into behavioural research, understanding the ‘why’ behind every interaction.</p></article>
+        <article class="hw glass" data-wiggle style="--x:63%;--y:0%"><span class="hw__icon"><svg viewBox="0 0 40 40"><circle cx="15" cy="20" r="9"/><circle cx="25" cy="20" r="9"/></svg></span><h3>Collaborative partnerships</h3><p>Your goals are our mission. We work hand in hand with clients on every project.</p></article>
+        <article class="hw glass" data-wiggle style="--x:2%;--y:58%"><span class="hw__icon"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="5"/></svg></span><h3>Strategic innovation</h3><p>Design thinking and AI-driven tools turn insights into solutions that adapt and perform.</p></article>
+        <article class="hw glass" data-wiggle style="--x:70%;--y:52%"><span class="hw__icon"><svg viewBox="0 0 40 40"><path d="M8 30l8-9 6 5 10-14"/></svg></span><h3>Results-driven design</h3><p>We design with purpose for long-term growth and experiences that inspire loyalty.</p></article>
+        <div class="hw hw--stat glass" data-wiggle style="--x:44%;--y:-6%"><strong>23,000</strong><span>new IKEA Family members</span></div>
+        <div class="hw hw--img" data-wiggle style="--x:30%;--y:70%"><img src="https://studioldn.com.au/wp-content/uploads/2026/11/hola-cricket-shirt-edited.jpg" alt="HOLA. wordmark on the back of an Australian cricket team shirt" loading="lazy"></div>
+        <div class="hw hw--stat glass" data-wiggle style="--x:50%;--y:78%"><strong>18%</strong><span>increase in IKEA add to cart</span></div>
+      </div>
+    </section>
+
+    <!-- Services grid -->
+    <section class="feat" id="services" aria-labelledby="feat-title">
+      <h2 class="feat__title" id="feat-title" data-split="lines">What we do</h2>
+      <div class="feat__grid">
+        <a class="feat__item" href="https://studioldn.com.au/audit-insight-research/"><svg class="feat__ill" viewBox="0 0 120 80" aria-hidden="true"><circle cx="50" cy="38" r="22"/><circle cx="50" cy="38" r="12"/><path d="M66 54l18 18"/></svg><h3>Audit &amp; insight research</h3><p>Behavioural, customer and experience research that shows how people really engage with your brand.</p></a>
+        <a class="feat__item" href="https://studioldn.com.au/ux-experience-design/"><svg class="feat__ill" viewBox="0 0 120 80" aria-hidden="true"><rect x="22" y="14" width="76" height="52" rx="6"/><path d="M22 28h76"/><circle cx="44" cy="47" r="8"/><path d="M60 44h26M60 52h18"/></svg><h3>UX &amp; experience design</h3><p>Human-centred UX, UI and interaction design that turns complex journeys into seamless ones.</p></a>
+        <a class="feat__item" href="https://studioldn.com.au/brand-strategy-identity/"><svg class="feat__ill" viewBox="0 0 120 80" aria-hidden="true"><circle cx="46" cy="40" r="22"/><circle cx="74" cy="40" r="22"/></svg><h3>Brand strategy &amp; identity</h3><p>Brand identity and messaging built on insight and consistent across every environment.</p></a>
+        <a class="feat__item" href="https://studioldn.com.au/digital-product-platform-development/"><svg class="feat__ill" viewBox="0 0 120 80" aria-hidden="true"><rect x="30" y="10" width="34" height="60" rx="6"/><rect x="56" y="24" width="40" height="46" rx="6"/></svg><h3>Digital product &amp; platform development</h3><p>Websites, apps and platforms, from UX design to engineering, QA and launch.</p></a>
+        <a class="feat__item" href="https://studioldn.com.au/ai-cro/"><svg class="feat__ill" viewBox="0 0 120 80" aria-hidden="true"><path d="M18 62l22-18 16 10 28-30"/><circle cx="84" cy="24" r="6"/><path d="M18 70h86"/></svg><h3>AI-driven CRO</h3><p>AI-powered experimentation and behavioural optimisation that make improvements measurable.</p></a>
+        <a class="feat__item" href="https://studioldn.com.au/ldn-ai/"><svg class="feat__ill" viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="26"/><ellipse cx="60" cy="40" rx="26" ry="10"/><ellipse cx="60" cy="40" rx="10" ry="26"/></svg><h3>LDN AI Lab</h3><p>We consult, we build and we embed, helping organisations move from AI curiosity to AI capability.</p></a>
+      </div>
+    </section>
+
+    <!-- Case studies stack -->
+    <section class="stack" id="work" aria-labelledby="stack-title">
+      <h2 class="stack__title" id="stack-title" data-split="lines">Our work</h2>
+      <div class="stack__list">
+        <article class="case glass">
+          <div class="case__body"><p class="case__client">IKEA</p><h3>A loyalty experience strategy for IKEA Family</h3><p>We diagnosed where the program was losing people, built a loyalty framework and redesigned the key journeys, so customers could find IKEA Family, understand its value and join.</p><p class="case__tags">UX audit, loyalty strategy, UX design, conversion rate optimisation</p><a class="btn btn--ghost" href="https://studioldn.com.au/ikea-family-loyalty-redesign/">Read the case study</a></div>
+          <img class="case__img" src="https://studioldn.com.au/wp-content/uploads/2026/10/ikea-family-laptop.jpg" alt="Redesigned IKEA Family landing page on a laptop" loading="lazy">
+        </article>
+        <article class="case glass">
+          <div class="case__body"><p class="case__client">Hola Health</p><h3>A recognisable brand identity for Australian telehealth</h3><p>We partnered with Hola on an identity designed to be recognised quickly, wherever people come across it.</p><p class="case__tags">Brand strategy, research &amp; insights</p><a class="btn btn--ghost" href="https://studioldn.com.au/a-recognisable-brand-identity-for-australian-telehealth/">Read the case study</a></div>
+          <img class="case__img" src="https://studioldn.com.au/wp-content/uploads/2026/10/01-hola-hero-edited.jpg" alt="Hola Health brand identity with the Keep Going line" loading="lazy">
+        </article>
+        <article class="case glass">
+          <div class="case__body"><p class="case__client">MiniMed (formerly Medtronic)</p><h3>Using social listening to inform MiniMed’s future social strategy</h3><p>Understanding how diabetes is discussed online, and how the brand can play a more relevant, trusted role in everyday health conversations.</p><p class="case__tags">Brand strategy, research &amp; insights</p><a class="btn btn--ghost" href="https://studioldn.com.au/minimed-social-listening/">Read the case study</a></div>
+          <img class="case__img" src="https://studioldn.com.au/wp-content/uploads/2026/10/cs-medtronic-hd-thumb.jpg" alt="Family playing at the beach" loading="lazy">
+        </article>
+        <article class="case glass">
+          <div class="case__body"><p class="case__client">FP Markets</p><h3>A trust-led social trading platform, shaped by real traders</h3><p>Research, definition and design for a new social trading platform, grounded in what today’s traders really want.</p><p class="case__tags">Research &amp; insights</p><a class="btn btn--ghost" href="https://studioldn.com.au/a-trust-led-social-trading-platform-shaped-by-real-traders/">Read the case study</a></div>
+          <img class="case__img" src="https://studioldn.com.au/wp-content/uploads/2026/08/stefan-stefancik-Ue2-23uBwNw-unsplash-1.jpg" alt="Trader looking at market charts" loading="lazy">
+        </article>
+        <article class="case glass">
+          <div class="case__body"><p class="case__client">MedLuma AI</p><h3>An accessible AI platform empowering clinicians</h3><p>Brand, UX, UI and an AI-led way of working, brought together as a single connected launch with Medcast.</p><p class="case__tags">Research &amp; insights, website design</p><a class="btn btn--ghost" href="https://studioldn.com.au/an-accessible-ai-platform-empowering-clinicians/">Read the case study</a></div>
+          <img class="case__img" src="https://studioldn.com.au/wp-content/uploads/2026/04/Mockuuups-Free-Isometric-iPhone-Air-Mockup.jpeg" alt="MedLuma app on a phone" loading="lazy">
+        </article>
+        <article class="case glass">
+          <div class="case__body"><p class="case__client">Wamo</p><h3>A refreshed fintech brand and website experience to support growth</h3><p>A brand and website refresh for a fast-growing European fintech helping small businesses manage their money.</p><p class="case__tags">Research &amp; insights, website design</p><a class="btn btn--ghost" href="https://studioldn.com.au/wamo/">Read the case study</a></div>
+          <img class="case__img" src="https://studioldn.com.au/wp-content/uploads/2025/12/wamo_thumb.png" alt="Wamo brand and website" loading="lazy">
+        </article>
+        <article class="case glass">
+          <div class="case__body"><p class="case__client">University of Sydney</p><h3>A new website to boost enrolments and course discovery</h3><p>Simplifying course discovery and enrolment for the Centre for Continuing Education’s hundreds of short courses.</p><p class="case__tags">Research &amp; insights, website design</p><a class="btn btn--ghost" href="https://studioldn.com.au/a-new-website-to-boost-enrolments-and-course-discovery/">Read the case study</a></div>
+          <img class="case__img" src="https://studioldn.com.au/wp-content/uploads/2026/10/University-of-Sydney_thumb.webp" alt="University of Sydney course website" loading="lazy">
+        </article>
+      </div>
+    </section>
+
+    <!-- Clients and quotes -->
+    <section class="trust" aria-labelledby="trust-title">
+      <h2 class="trust__title" id="trust-title" data-split="lines">Trusted by teams we love working with</h2>
+      <ul class="trust__logos">
         <li><img src="https://studioldn.com.au/wp-content/uploads/2023/06/QBE_logo.png" alt="QBE Insurance" loading="lazy"></li>
-        <li class="n"><img src="https://studioldn.com.au/wp-content/uploads/2026/11/ikea.svg" alt="IKEA" loading="lazy"></li>
+        <li><img src="https://studioldn.com.au/wp-content/uploads/2026/11/ikea.svg" alt="IKEA" loading="lazy"></li>
         <li><img src="https://studioldn.com.au/wp-content/uploads/2026/11/usyd.svg" alt="The University of Sydney" loading="lazy"></li>
         <li><img src="https://studioldn.com.au/wp-content/uploads/2026/11/minimed-stack.png" alt="MiniMed" loading="lazy"></li>
         <li><img src="https://studioldn.com.au/wp-content/uploads/2026/11/send-payments.png" alt="Send Payments" loading="lazy"></li>
@@ -85,197 +165,72 @@
         <li><img src="https://studioldn.com.au/wp-content/uploads/2023/06/MN_0090_MHV_Logo-Dev_v01-04-copy.png" alt="My Home Vault" loading="lazy"></li>
         <li><img src="https://studioldn.com.au/wp-content/uploads/2023/06/Group-2734@2x.webp" alt="Campus Living Villages" loading="lazy"></li>
         <li><img src="https://studioldn.com.au/wp-content/uploads/2023/06/WOTSO-WorkSpace-logo-bolder-text-400x171-2.png" alt="WOTSO WorkSpace" loading="lazy"></li>
-        <li class="m"><img src="https://studioldn.com.au/wp-content/uploads/2020/08/Holland_America_Line_Logo.jpg" alt="Holland America Line" loading="lazy"></li>
+        <li><img src="https://studioldn.com.au/wp-content/uploads/2020/08/Holland_America_Line_Logo.jpg" alt="Holland America Line" loading="lazy"></li>
         <li><img src="https://studioldn.com.au/wp-content/uploads/2023/06/NPGroup_purple_left-1.png" alt="National Property Group" loading="lazy"></li>
       </ul>
-    </section>
-
-    <section class="chapters" id="work">
-      <aside class="side" aria-label="Sections">
-        <div class="side__inner">
-          <a href="#work" data-chapter="work" class="is-active">Work</a>
-          <a href="#services" data-chapter="services">What we do</a>
-          <a href="#labs" data-chapter="labs">Results</a>
-        </div>
-      </aside>
-
-      <div class="chapter" data-chapter="work">
-        <div class="chapter__sticky">
-          <h2 class="chapter__title">Our work.</h2>
-          <div class="strip">
-            <a class="card card--img" href="https://studioldn.com.au/ikea-family-loyalty-redesign/">
-              <img src="https://studioldn.com.au/wp-content/uploads/2026/10/ikea-family-hero.jpg" alt="IKEA Family member page on a phone, held outdoors among autumn leaves" loading="lazy">
-              <span class="card__meta">IKEA</span><h3 class="card__title">A loyalty experience strategy for IKEA Family</h3><span class="tags"><span>Brand strategy</span><span>Research &amp; insights</span></span>
-            </a>
-            <a class="card card--img" href="https://studioldn.com.au/a-recognisable-brand-identity-for-australian-telehealth/">
-              <img src="https://studioldn.com.au/wp-content/uploads/2026/11/hola-cricket-shirt-edited.jpg" alt="HOLA. wordmark on the back of an Australian cricket team shirt" loading="lazy">
-              <span class="card__meta">Hola Health</span><h3 class="card__title">A recognisable brand identity for Australian telehealth</h3><span class="tags"><span>Brand strategy</span><span>Research &amp; insights</span></span>
-            </a>
-            <a class="card card--img" href="https://studioldn.com.au/minimed-social-listening/">
-              <img src="https://studioldn.com.au/wp-content/uploads/2026/10/cs-medtronic-hd-thumb.jpg" alt="Family playing at the beach" loading="lazy">
-              <span class="card__meta">MiniMed (formerly Medtronic)</span><h3 class="card__title">Using social listening to inform MiniMed’s future social strategy</h3><span class="tags"><span>Brand strategy</span><span>Research &amp; insights</span></span>
-            </a>
-            <a class="card card--img" href="https://studioldn.com.au/a-trust-led-social-trading-platform-shaped-by-real-traders/">
-              <img src="https://studioldn.com.au/wp-content/uploads/2026/08/stefan-stefancik-Ue2-23uBwNw-unsplash-1.jpg" alt="Trader looking at market charts" loading="lazy">
-              <span class="card__meta">FP Markets</span><h3 class="card__title">A trust-led social trading platform, shaped by real traders</h3><span class="tags"><span>Research &amp; insights</span></span>
-            </a>
-            <a class="card card--img" href="https://studioldn.com.au/an-accessible-ai-platform-empowering-clinicians/">
-              <img src="https://studioldn.com.au/wp-content/uploads/2026/04/Mockuuups-Free-Isometric-iPhone-Air-Mockup.jpeg" alt="MedLuma app on a phone" loading="lazy">
-              <span class="card__meta">MedLuma AI</span><h3 class="card__title">An accessible AI platform empowering clinicians</h3><span class="tags"><span>Research &amp; insights</span><span>Website design</span></span>
-            </a>
-            <a class="card card--img" href="https://studioldn.com.au/wamo/">
-              <img src="https://studioldn.com.au/wp-content/uploads/2025/12/wamo_thumb.png" alt="Wamo brand and website" loading="lazy">
-              <span class="card__meta">Wamo</span><h3 class="card__title">A refreshed fintech brand and website experience to support growth</h3><span class="tags"><span>Research &amp; insights</span><span>Website design</span></span>
-            </a>
-            <a class="card card--img" href="https://studioldn.com.au/a-new-website-to-boost-enrolments-and-course-discovery/">
-              <img src="https://studioldn.com.au/wp-content/uploads/2026/10/University-of-Sydney_thumb.webp" alt="University of Sydney course website" loading="lazy">
-              <span class="card__meta">University of Sydney</span><h3 class="card__title">A new website to boost enrolments and course discovery</h3><span class="tags"><span>Research &amp; insights</span><span>Website design</span></span>
-            </a>
-            <a class="card card--cta" href="https://studioldn.com.au/our-work/"><span class="card__title">See all our work</span></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="chapter" data-chapter="services" id="services">
-        <div class="chapter__sticky">
-          <h2 class="chapter__title">What we do.</h2>
-          <div class="strip">
-            <a class="card card--text" href="https://studioldn.com.au/audit-insight-research/"><h3 class="card__title">Audit &amp; insight research</h3><p>Deep behavioural, customer and experience research that uncovers how people engage with your brand, giving you clarity, direction and confidence.</p><span class="card__more">Learn more</span></a>
-            <a class="card card--text" href="https://studioldn.com.au/ux-experience-design/"><h3 class="card__title">UX &amp; experience design</h3><p>Human-centred UX, UI and interaction design that transforms complex journeys into seamless, accessible and high-performing digital experiences.</p><span class="card__more">Learn more</span></a>
-            <a class="card card--text" href="https://studioldn.com.au/brand-strategy-identity/"><h3 class="card__title">Brand strategy &amp; identity</h3><p>Strategic brand development and identity design that helps organisations communicate with clarity, connect emotionally and deliver consistent digital experiences.</p><span class="card__more">Learn more</span></a>
-            <a class="card card--text" href="https://studioldn.com.au/digital-product-platform-development/"><h3 class="card__title">Digital product &amp; platform development</h3><p>End-to-end website, app and platform development, from UX design to engineering, QA and launch.</p><span class="card__more">Learn more</span></a>
-            <a class="card card--text" href="https://studioldn.com.au/ai-cro/"><h3 class="card__title">AI-driven CRO</h3><p>AI-powered optimisation, experimentation and behavioural analysis that improve conversion, engagement and retention.</p><span class="card__more">Learn more</span></a>
-            <a class="card card--text" href="https://studioldn.com.au/ldn-ai/"><h3 class="card__title">LDN AI Lab</h3><p>We consult, we build and we embed, helping organisations move from AI curiosity to AI capability.</p><span class="card__more">Learn more</span></a>
-            <a class="card card--text" href="https://studioldn.com.au/brand-research/"><h3 class="card__title">Brand research</h3><p>Brand uplift studies, brand health tracking, competitor research, social listening and AI brand intelligence for brands across Australia.</p><span class="card__more">Learn more</span></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="chapter chapter--feature" data-chapter="labs" id="labs">
-        <div class="chapter__sticky">
-          <img class="feature__bg" src="https://studioldn.com.au/wp-content/uploads/2026/10/ikea-family-hero.jpg" alt="" loading="lazy">
-          <h2 class="chapter__title">Results for IKEA Family.</h2>
-          <div class="hotspot" style="--x:30%;--y:42%"><button class="hotspot__btn" aria-expanded="false">37%</button><div class="hotspot__pop">more IKEA Family sign-ups in the first two weeks</div></div>
-          <div class="hotspot" style="--x:55%;--y:62%"><button class="hotspot__btn" aria-expanded="false">23,000</button><div class="hotspot__pop">new IKEA Family members</div></div>
-          <div class="hotspot" style="--x:44%;--y:28%"><button class="hotspot__btn" aria-expanded="false">18%</button><div class="hotspot__pop">increase in add to cart</div></div>
-          <aside class="feature__panel">
-            <span class="card__meta">IKEA</span>
-            <h3>A loyalty experience strategy for IKEA Family</h3>
-            <ul><li>UX audit</li><li>Loyalty strategy</li><li>UX design</li><li>Conversion rate optimisation</li></ul>
-            <a class="btn" href="https://studioldn.com.au/ikea-family-loyalty-redesign/">Read the case study</a>
-          </aside>
-        </div>
-      </div>
-
-      <div class="chapter chapter--glass" data-chapter="labs">
-        <div class="chapter__sticky">
-          <img class="glass__bg" src="https://studioldn.com.au/wp-content/uploads/2026/12/ldn-pulse-eye-teal.jpg" alt="" loading="lazy">
-          <div class="glass__row">
-            <article class="glass">
-              <span class="card__meta">LDN Pulse</span>
-              <h2>Healthcare deserves better.</h2>
-              <p>Health is personal, and the moments people need help rarely come at a convenient time. Whether it’s booking a consult, making a claim or using a new piece of health tech, every interaction should feel simple, clear and supportive.</p>
-              <a class="btn" href="https://studioldn.com.au/healthcare/">Explore LDN Pulse</a>
-            </article>
-            <article class="glass">
-              <span class="card__meta">LDN AI Lab</span>
-              <h2>From AI curiosity to AI capability.</h2>
-              <p>LDN AI Lab is Studio LDN’s AI consulting practice in Sydney. We consult, we build and we embed.</p>
-              <a class="btn" href="https://studioldn.com.au/ldn-ai/">Explore the AI Lab</a>
-            </article>
-          </div>
-        </div>
+      <div class="trust__quotes">
+        <figure class="quote glass"><blockquote>“The research and outcomes were not just extensive but insightful. With so many unknowns and much stakeholder (and consumer) opinion this was our ‘source of truth’ moment.”</blockquote><figcaption>Brendan Wall, Senior Marketing Manager, Holland America Line</figcaption></figure>
+        <figure class="quote glass"><blockquote>“The way LDN approach the work is excellent. There’s no question about the quality of the work that we receive from them, and everything they do is quantified and qualified.”</blockquote><figcaption>Don Harb, Chief Data Officer, The National Property Group</figcaption></figure>
+        <figure class="quote glass"><blockquote>“The team really put a lot of care and time into understanding our business, goals, audiences and challenges, and are also brilliant creatives which led to a great result first go.”</blockquote><figcaption>Harriet Geoghegan, Senior Marketing Manager ANZ, Campus Living Villages</figcaption></figure>
       </div>
     </section>
 
-    <section class="benefit" id="values" data-bg="ice">
-      <div class="benefit__stage"><div class="orb-anchor orb-anchor--benefit" data-orb="benefit"></div></div>
-      <div class="benefit__group">
-        <div class="benefit__sticky">
-          <h2 class="benefit__title">What we value.</h2>
-          <div class="benefit__cards">
-            <article class="bcard"><h3>Be bold and curious</h3><p>Always ask “why” and explore new possibilities. Curiosity fuels innovation and growth.</p></article>
-            <article class="bcard"><h3>Cultivate happiness</h3><p>Happiness is central to who we are, within our team, our partnerships and our client relationships.</p></article>
-            <article class="bcard"><h3>Embrace diversity</h3><p>Our strength lies in the diversity of our team, partners and solutions. It’s this diversity that drives our brilliance.</p></article>
-            <article class="bcard"><h3>Act with integrity</h3><p>We focus on results, but never at the cost of our values. Honesty and integrity guide our actions.</p></article>
-          </div>
-        </div>
-      </div>
-      <div class="benefit__group">
-        <div class="benefit__sticky">
-          <h2 class="benefit__title">How we work.</h2>
-          <div class="benefit__cards">
-            <article class="bcard"><h3>Customer-centric insight</h3><p>We dive deep into behavioural research, understanding the ‘why’ behind every interaction to craft experiences that truly resonate.</p></article>
-            <article class="bcard"><h3>Collaborative partnerships</h3><p>Your goals are our mission. We work hand in hand with clients so every project aligns with their vision and objectives.</p></article>
-            <article class="bcard"><h3>Strategic innovation</h3><p>Leveraging design thinking and AI-driven tools, we turn insights into solutions that are as adaptive as they are impactful.</p></article>
-            <article class="bcard"><h3>Results-driven design</h3><p>With a focus on long-term growth, we design with purpose, crafting experiences that inspire loyalty.</p></article>
-          </div>
-        </div>
-      </div>
-      <div class="benefit__group benefit__group--quotes">
-        <div class="benefit__sticky">
-          <h2 class="benefit__title">What clients say.</h2>
-          <div class="benefit__cards">
-            <figure class="bcard bcard--quote"><blockquote>“The team at LDN undertook thorough stakeholder and customer research helping us truly understand our evolved diverse student base. Their insight prompted us to evolve our course offering.”</blockquote><figcaption>Irene Chung, CX &amp; Digital Transformation Business Owner, The College of Law</figcaption></figure>
-            <figure class="bcard bcard--quote"><blockquote>“The team really put a lot of care and time into understanding our business, goals, audiences and challenges, and are also brilliant creatives which led to a great result first go.”</blockquote><figcaption>Harriet Geoghegan, Senior Marketing Manager ANZ, Campus Living Villages</figcaption></figure>
-            <figure class="bcard bcard--quote"><blockquote>“The research and outcomes were not just extensive but insightful. With so many unknowns and much stakeholder (and consumer) opinion this was our ‘source of truth’ moment.”</blockquote><figcaption>Brendan Wall, Senior Marketing Manager, Holland America Line</figcaption></figure>
-            <figure class="bcard bcard--quote"><blockquote>“Working with Studio LDN has been an amazing experience primarily due to the fact it genuinely feels like a partnership.”</blockquote><figcaption>Robbie Wood, Co-Founder, Beachfox Sunscreen</figcaption></figure>
-            <figure class="bcard bcard--quote"><blockquote>“The way LDN approach the work is excellent. There’s no question about the quality of the work that we receive from them, and everything they do is quantified and qualified.”</blockquote><figcaption>Don Harb, Chief Data Officer, The National Property Group</figcaption></figure>
-          </div>
-        </div>
-      </div>
+    <!-- Name over contour waves -->
+    <section class="name" aria-label="Studio LDN">
+      <div class="name__waves" aria-hidden="true"></div>
+      <p class="name__kicker" data-split="lines">Research, UX, brand and AI</p>
+      <p class="name__word" data-split="chars">studio ldn</p>
     </section>
 
-    <section class="contact" id="contact" data-bg="ice">
-      <div class="contact__sticky">
-        <h2 class="contact__t1">Tell us what’s complex.</h2>
-        <div class="contact__circle" data-orb="contact">
+    <!-- CTA -->
+    <section class="cta" id="contact" aria-labelledby="cta-title">
+      <div class="cta__card">
+        <div class="cta__body">
+          <h2 class="cta__title" id="cta-title" data-split="lines">Tell us what’s complex.</h2>
+          <p>Let’s partner to transform your customer experience. We’ll reply from info@studioldn.com.au.</p>
           <form class="form" novalidate>
-            <h3 class="form__title">Let’s make it simple.</h3>
             <label><span>Your name</span><input name="name" required autocomplete="name"></label>
             <label><span>Your email</span><input name="email" type="email" required autocomplete="email"></label>
-            <label><span>Company</span><input name="company" autocomplete="organization"></label>
-            <label><span>What are you working on?</span><textarea name="message" rows="2" required></textarea></label>
-            <button class="btn" type="submit">Send message</button>
+            <label class="form__wide"><span>What are you working on?</span><textarea name="message" rows="2" required></textarea></label>
+            <button class="btn" type="submit" data-wiggle>Send message</button>
             <p class="form__ok" role="status" hidden>Message sent. We’ll be in touch soon.</p>
           </form>
         </div>
-        <p class="contact__t2">Or email <a href="mailto:info@studioldn.com.au">info@studioldn.com.au</a></p>
+        <img class="cta__img" src="https://studioldn.com.au/wp-content/uploads/2026/12/ldn-pulse-eye-teal.jpg" alt="" loading="lazy">
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer__lines" aria-hidden="true"></div>
     <div class="footer__top">
-      <p class="footer__claim">Making the complex simple.</p>
-      <nav class="footer__nav" aria-label="Footer">
-        <a href="https://studioldn.com.au/our-work/">Our work</a>
-        <a href="https://studioldn.com.au/about-us/">About</a>
-        <a href="https://studioldn.com.au/our-services/">Our services</a>
-        <a href="https://studioldn.com.au/brand-research/">Brand research</a>
-        <a href="https://studioldn.com.au/ldn-ai/">LDN AI Lab</a>
-        <a href="https://studioldn.com.au/news-insights/">News &amp; insights</a>
-      </nav>
-      <div class="footer__info">
-        <a href="tel:+61410474282">+61 410 474 282</a>
-        <a href="mailto:info@studioldn.com.au">info@studioldn.com.au</a>
-        <span>100 Harris St, Pyrmont NSW 2009</span>
-        <span><a href="https://www.instagram.com/studio_ldn/">Instagram</a>, <a href="https://www.linkedin.com/company/studioldn">LinkedIn</a></span>
+      <div>
+        <p class="footer__label">Making the complex simple</p>
+        <a class="footer__mail" href="mailto:info@studioldn.com.au">info@studioldn.com.au</a>
+      </div>
+      <div class="footer__side">
+        <p class="footer__side-t">100 Harris St, Pyrmont NSW 2009</p>
+        <p class="footer__side-s">We are located on the lands of the Gadigal People, the Traditional Owners of the land where we work, part of the greater Eora Nation. We pay our respects to past, present and future ancestors of the Aboriginal nations.</p>
       </div>
     </div>
-    <p class="footer__ack">We are located on the lands of the Gadigal People, the Traditional Owners of the land where we work, part of the greater Eora Nation. We celebrate the stories, culture and traditions of Aboriginal and Torres Strait Islander Elders and pay our respects to past, present and future ancestors of the Aboriginal nations.</p>
+    <nav class="footer__row" aria-label="Footer">
+      <a href="https://www.instagram.com/studio_ldn/" class="roll"><span class="roll__a">Instagram</span><span class="roll__b" aria-hidden="true">Instagram</span></a>
+      <a href="https://www.linkedin.com/company/studioldn" class="roll"><span class="roll__a">LinkedIn</span><span class="roll__b" aria-hidden="true">LinkedIn</span></a>
+      <a href="tel:+61410474282" class="roll"><span class="roll__a">+61 410 474 282</span><span class="roll__b" aria-hidden="true">+61 410 474 282</span></a>
+      <a href="https://studioldn.com.au/news-insights/" class="roll"><span class="roll__a">News &amp; insights</span><span class="roll__b" aria-hidden="true">News &amp; insights</span></a>
+    </nav>
+    <p class="footer__giant" aria-hidden="true">STUDIO LDN</p>
     <div class="footer__bottom">
-      <a href="https://buy.nsw.gov.au/supplier/profile/88557">NSW Government registered ICT supplier</a>
       <span>© Studio LDN</span>
+      <a href="https://buy.nsw.gov.au/supplier/profile/88557">NSW Government registered ICT supplier</a>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="/js/contours.js"></script>
   <script src="/js/main.js"></script>
-  <script type="module" src="/js/orb3d.js"></script>
+  <script type="module" src="/js/sphere.js"></script>
 </body>
 </html>
